@@ -18,27 +18,16 @@
 
 <script lang="ts">
 import Vue from 'vue'
+import { marketingHead } from '~/data/marketingHead'
 
 export default Vue.extend({
   name: 'AlfReputationEngine',
   head() {
-    return {
-      title: 'ALF Reputation Engine | Automated Review Management for Assisted Living',
-      meta: [
-        {
-          hid: 'description',
-          name: 'description',
-          content:
-            'Monitor reviews across Google, Yelp, Facebook, and AssistedLivingCenter.com. Get AI-drafted responses. Run automated review request campaigns. Starting at $297/mo.',
-        },
-        { property: 'og:title', content: 'ALF Reputation Engine | Automated Review Management for Assisted Living' },
-        {
-          property: 'og:description',
-          content:
-            'Monitor reviews across Google, Yelp, Facebook, and AssistedLivingCenter.com. Get AI-drafted responses. Run automated review request campaigns. Starting at $297/mo.',
-        },
-      ],
-    }
+    return marketingHead(
+      '/alf-reputation-engine',
+      'Assisted Living Review Management | ALF Reputation Engine',
+      'Monitor reviews, draft responses with AI, and request feedback from families. Explore Acefluento’s reputation management plans for assisted living communities.'
+    )
   },
 })
 </script>

@@ -22,8 +22,16 @@
 
 <script lang="ts">
 import Vue from 'vue'
+import { marketingHead } from '~/data/marketingHead'
 
 export default Vue.extend({
   name: 'IndexPage',
+  head() {
+    return marketingHead(
+      '/',
+      'Cleveland Web Design & Lead Generation | Acefluento',
+      'Acefluento builds websites and automates lead follow-up for assisted living communities, churches, and local businesses. Book a free strategy call.'
+    )
+  },
 })
 </script>

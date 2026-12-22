@@ -37,20 +37,23 @@
             You'll leave with a clearer next move — whether we work together or not.
           </p>
 
-          <!-- Direct contact -->
+
           <div class="flex flex-wrap gap-5 text-white/45 text-sm">
-            <a href="tel:2168083109" class="flex items-center gap-2 hover:text-white transition-colors">
+            <a href="https://calendly.com/acefluento/growth-strategy-call-with-nolan" class="text-white underline">
+              Open Calendly directly
+            </a>
+            <a href="tel:+12164908383" class="flex items-center gap-2 hover:text-white transition-colors">
               <svg class="w-4 h-4 text-brand-blue" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
               </svg>
-              216-808-3109
+              216-490-8383
             </a>
-            <a href="mailto:Acefluento@gmail.com" class="flex items-center gap-2 hover:text-white transition-colors">
+            <a href="mailto:hello@acefluento.com" class="flex items-center gap-2 hover:text-white transition-colors">
               <svg class="w-4 h-4 text-brand-blue" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                 <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
               </svg>
-              Acefluento@gmail.com
+              hello@acefluento.com
             </a>
           </div>
         </div>
@@ -65,7 +68,7 @@
             v-if="isCalendlyLoaded"
             class="calendly-inline-widget"
             data-url="https://calendly.com/acefluento/growth-strategy-call-with-nolan?hide_event_type_details=0&hide_gdpr_banner=1&background_color=111827&text_color=ffffff&primary_color=D7263D"
-            style="min-width:320px;height:700px;"
+            style="width:100%;height:700px;"
           ></div>
 
           <div v-else class="h-full min-h-[700px] p-8 bg-brand-navy-2/70 flex items-center justify-center">

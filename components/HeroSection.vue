@@ -1,193 +1,110 @@
-```vue
 <template>
-  <section class="relative min-h-screen flex items-center overflow-hidden pt-20">
-    <!-- Background -->
-    <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-brand-blue/6 rounded-full blur-3xl animate-float"></div>
-      <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-brand-red/4 rounded-full blur-3xl animate-float-delayed"></div>
-      <div
-        class="absolute inset-0 opacity-[0.025]"
-        style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 64px 64px;"
-      ></div>
-    </div>
-
-    <div class="relative max-w-7xl mx-auto px-6 py-24 lg:py-32 w-full">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-
-        <!-- Left: Copy (Optimized for Conversions) -->
-        <div>
-          <!-- Eyebrow badge: Added local authority -->
-          <div class="animate-hero-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-blue/10 border border-brand-blue/25 text-brand-blue text-sm font-medium mb-8">
-            <span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse-slow"></span>
-            Cleveland's Top Web & Lead Gen Agency
-          </div>
-
-          <!-- Headline: Added action-oriented framing -->
-          <h1 class="animate-hero-2 text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight mb-6">
-            High-performance<br />
-            websites & lead systems for<br /><span style="background: linear-gradient(to right, #ffffff, #cbd5e1, #2563EB); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block;">trust-based brands</span>
-          </h1>
-
-          <!-- Subheadline: Combined into one punchy, problem-solving paragraph -->
-          <p class="animate-hero-3 text-lg sm:text-xl text-white/70 max-w-xl mb-8 leading-relaxed">
-            A pretty website isn't enough. We build custom websites and automated follow-up systems for assisted living, churches, and service brands to turn quiet visitors into booked calls and clients.
-          </p>
-
-          <!-- Bullets: Switched from feature-focused to benefit-focused -->
-          <ul class="animate-hero-4 space-y-3 mb-10">
-            <li v-for="bullet in bullets" :key="bullet" class="flex items-center gap-3 text-white/80 text-sm font-medium">
-              <svg class="w-5 h-5 text-brand-blue flex-shrink-0 drop-shadow-md" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-              </svg>
-              {{ bullet }}
-            </li>
-          </ul>
-
-          <!-- CTAs: Made the primary CTA frictionless -->
-          <div class="animate-hero-5 flex flex-col sm:flex-row gap-4 items-start mb-10">
-            <a href="#contact" class="btn-primary text-base gap-2 group shadow-lg shadow-brand-blue/20">
-              Book a Free Strategy Call
-              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-            <a href="#work" class="btn-secondary text-base hover:bg-white/5 transition-colors">
-              View Case Studies
-            </a>
-          </div>
-
-          <!-- Proof strip: Sharpened the tags for quicker scanning -->
-          <div class="animate-hero-5 border-t border-white/[0.1] pt-7">
-            <p class="text-white/40 text-xs uppercase tracking-widest font-semibold mb-4">
-              Systems built specifically for:
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <span v-for="tag in proofTags" :key="tag" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white/60 text-xs font-medium hover:bg-white/[0.08] transition-colors cursor-default">
-                {{ tag }}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Visual composition (Kept the same structure as it looks great, just ensuring layout stability) -->
-        <div class="animate-hero-img relative hidden lg:block">
-          <div class="relative w-full h-[520px]">
-            <div class="absolute inset-0 bg-brand-blue/5 rounded-3xl blur-2xl"></div>
-
-            <!-- Main card -->
-            <div class="absolute top-0 left-0 right-12 bg-brand-navy-2 border border-white/10 rounded-2xl p-5 shadow-2xl">
-              <div class="flex items-center gap-2 mb-4">
-                <div class="w-3 h-3 rounded-full bg-brand-red/60"></div>
-                <div class="w-3 h-3 rounded-full bg-yellow-400/40"></div>
-                <div class="w-3 h-3 rounded-full bg-green-400/40"></div>
-                <div class="flex-1 h-5 bg-white/5 rounded-md ml-2"></div>
-              </div>
-              <div class="space-y-2">
-                <div class="h-4 bg-white/10 rounded w-3/4"></div>
-                <div class="h-3 bg-white/6 rounded w-full"></div>
-                <div class="h-3 bg-white/6 rounded w-5/6"></div>
-              </div>
-              <div class="mt-4 flex gap-2">
-                <div class="h-8 w-28 bg-brand-red/70 rounded-lg"></div>
-                <div class="h-8 w-20 bg-white/8 rounded-lg border border-white/10"></div>
-              </div>
-              <div class="mt-4 grid grid-cols-3 gap-2">
-                <div class="h-16 bg-white/5 rounded-lg border border-white/6"></div>
-                <div class="h-16 bg-white/5 rounded-lg border border-white/6"></div>
-                <div class="h-16 bg-white/5 rounded-lg border border-white/6"></div>
-              </div>
-            </div>
-
-            <!-- Floating card: acquisition metrics -->
-            <div class="animate-float absolute bottom-24 right-0 w-52 bg-brand-navy-2 border border-brand-blue/25 rounded-2xl p-4 shadow-xl">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs text-white/50 font-medium">Acquisition</span>
-                <span class="text-xs text-brand-emerald font-semibold">● Active</span>
-              </div>
-              <div class="space-y-2">
-                <div class="flex justify-between text-xs">
-                  <span class="text-white/40">Inquiries</span>
-                  <span class="text-white font-medium">+24 this mo.</span>
-                </div>
-                <div class="flex justify-between text-xs">
-                  <span class="text-white/40">Calls booked</span>
-                  <span class="text-brand-blue font-medium">11</span>
-                </div>
-                <div class="flex justify-between text-xs">
-                  <span class="text-white/40">Cost/Lead</span>
-                  <span class="text-white font-medium">$14.20</span>
-                </div>
-              </div>
-              <div class="mt-3 h-1.5 bg-white/8 rounded-full overflow-hidden">
-                <div class="h-full bg-brand-blue rounded-full" style="width: 68%"></div>
-              </div>
-            </div>
-
-            <!-- Floating card: follow-up -->
-            <div class="animate-float-delayed absolute top-36 -right-4 w-48 bg-brand-navy-2 border border-white/10 rounded-2xl p-4 shadow-xl">
-              <div class="flex items-center gap-2 mb-3">
-                <div class="w-6 h-6 rounded-lg bg-brand-emerald/20 flex items-center justify-center">
-                  <svg class="w-3 h-3 text-brand-emerald" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
-                  </svg>
-                </div>
-                <span class="text-xs text-white/70 font-medium">Follow-up</span>
-              </div>
-              <div class="text-xs text-white/40 space-y-1">
-                <div class="flex items-center gap-1.5">
-                  <div class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></div>
-                  <span>Lead captured</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <div class="w-1.5 h-1.5 rounded-full bg-brand-blue"></div>
-                  <span>Email sent</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <div class="w-1.5 h-1.5 rounded-full bg-white/20"></div>
-                  <span>SMS queued</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Floating card: booking -->
-            <div class="animate-float absolute bottom-4 left-8 w-44 bg-brand-navy-2 border border-brand-red/20 rounded-2xl p-4 shadow-xl">
-              <div class="text-xs text-white/50 mb-2">New Booking</div>
-              <div class="text-sm font-semibold text-white mb-1">Strategy Call</div>
-              <div class="text-xs text-brand-red">Tomorrow, 2:00 PM</div>
-              <div class="mt-3 h-7 bg-brand-red/80 rounded-lg flex items-center justify-center">
-                <span class="text-xs text-white font-medium">Confirmed</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
+  <section class="city-hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-location">Web design &amp; lead generation in Cleveland, Ohio</p>
+      <h1 id="hero-title">Turn website visits<br />into <em>booked calls.</em></h1>
+      <p class="hero-summary">
+        We build websites and automate follow-up for assisted living communities,
+        churches, and local service businesses so every inquiry has a next step.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          Book a free strategy call
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </a>
+        <a href="#work" class="work-link">See our work <span aria-hidden="true">↓</span></a>
       </div>
     </div>
+    <img class="skyline" src="/cleveland.svg" alt="" width="1600" height="360" />
   </section>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  name: 'HeroSection',
-  data() {
-    return {
-      bullets: [
-        'Web design that drives actual phone calls & inquiries',
-        'Automated follow-up so no lead falls through the cracks',
-        'Tailored specifically for care, community & service brands',
-      ],
-      proofTags: [
-        'Assisted Living',
-        'Churches & Ministries',
-        'Local Service Businesses',
-        'Reputation Management',
-      ],
-    }
-  },
-})
-</script>
-
-
-```
+<style scoped>
+.city-hero {
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 108%, #444590, transparent 68%), #0f172a;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(8rem, 16vh, 11rem) 1rem 0;
+}
+.hero-location {
+  font-weight: 600;
+  font-size: clamp(.72rem, 1.2vw, .88rem);
+  color: #c5d7ff;
+  letter-spacing: .035em;
+}
+.hero-location::before {
+  content: '';
+  display: inline-block;
+  width: .48rem;
+  height: .48rem;
+  margin-right: .65rem;
+  border-radius: 50%;
+  background: #ff7169;
+  box-shadow: 0 0 14px #ff5864;
+  vertical-align: .1em;
+}
+h1 {
+  margin: 1.5rem auto;
+  font-size: clamp(1.85rem, 9.6vw, 6.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.065em;
+}
+em {
+  color: #ff847d;
+  font-style: normal;
+}
+.hero-summary {
+  max-width: 39rem;
+  margin: auto;
+  color: #d0d9ec;
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem 2rem;
+  margin-top: 2rem;
+}
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 48px;
+  font-weight: 600;
+}
+.hero-actions .btn-primary {
+  padding: 1.05rem 1.55rem;
+  background: #d2253e;
+  box-shadow: inset 0 1px #ffffff40, 0 8px 30px #d7263d36;
+}
+.hero-actions .btn-primary:hover { background: #b91c2e; }
+.work-link:hover { text-decoration: underline; }
+.hero-actions a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.skyline {
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  min-width: 820px;
+  max-width: none;
+  height: auto;
+  margin-top: -2vw;
+}
+@media (max-width: 540px) {
+  .hero-copy { padding-top: 7rem; }
+  .hero-actions { flex-direction: column; margin-top: 1.5rem; }
+  .skyline { margin-top: 0; }
+}
+</style>

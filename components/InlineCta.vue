@@ -5,7 +5,7 @@
         {{ message }}
       </p>
       <a
-        href="#contact"
+        :href="$route.path.startsWith('/alf-reputation-engine') ? '#demo' : '#contact'"
         class="btn-primary text-sm whitespace-nowrap gap-2 group flex-shrink-0"
       >
         Book Free Strategy Call
